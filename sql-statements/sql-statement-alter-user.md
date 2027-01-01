@@ -42,6 +42,10 @@ RequireClauseOpt ::= ('REQUIRE' ('NONE' | 'SSL' | 'X509' | RequireListElement ('
 RequireListElement ::= 'ISSUER' Issuer | 'SUBJECT' Subject | 'CIPHER' Cipher | 'SAN' SAN | 'TOKEN_ISSUER' TokenIssuer
 ```
 
+## Hash format validation
+
+When you use `IDENTIFIED WITH 'caching_sha2_password' AS '<hash>'` or `IDENTIFIED WITH 'tidb_sm3_password' AS '<hash>'`, the hash must use the `$A$<3-hex-rounds>$<20-byte-salt><43-byte-digest>` format. The rounds value must be non-zero. TiDB rejects malformed hashes when you alter a user. An empty hash string remains valid.
+
 ## Examples
 
 ```sql
